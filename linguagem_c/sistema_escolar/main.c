@@ -15,7 +15,7 @@ int main(){
         scanf("%d", &opcao); // lê a opção digitada pelo usuário e armazena na variável opcao
         switch(opcao){ // switch case para verificar a opção digitada pelo usuário
             case 1: // chama a função cadastrar_aluno passando o array de alunos e o ponteiro para quantidade
-                cadastrar_aluno(alunos, &quantidade); // chama a função cadastrar_aluno passando o array de alunos e o ponteiro para quantidade
+                cadastrar_aluno(alunos, &quantidade);
                 break; // sai do switch case
             case 2: // chama a função pesquisar_aluno passando o array de alunos e a quantidade
                 pesquisar_aluno(alunos, quantidade); // chama a função pesquisar_aluno passando o array de alunos e a quantidade
