@@ -1,7 +1,12 @@
-# Projetos ADS - Primeiros Códigos
+# Projetos ADS - Estudos e Prática
 
-Este é um repositório pessoal criado para armazenar meus exercícios práticos de programação em Python.
+Este repositório reúne exercícios práticos, algoritmos e projetos desenvolvidos durante a graduação em **Análise e Desenvolvimento de Sistemas (ADS)**.
 
-## 📝 Status do Projeto
-- 🛠️ **Em Desenvolvimento / Incompleto**: O código atual (como o sistema de loja de veículos) serve apenas para fins de estudo acadêmico, testes de lógica e fixação de conteúdo da faculdade.
-- 🚀 **Objetivo**: Praticar comandos de Python e integração inicial com Git/GitHub.
+## 📂 Estrutura do Repositório
+
+* **`linguagem_c/`**: Projetos e exercícios em C (estruturas de dados, modularização com `.h`/`.c`, ponteiros e sistemas de console como o *Sistema Escolar*).
+* **`python/`**: *(Em breve)* Scripts de lógica e automação.
+
+## 🚀 Status do Projeto
+
+* 🛠️ **Em constante evolução:** Os códigos aqui presentes têm foco em aprendizado acadêmico, lógica de programação e boas práticas de versionamento com Git/GitHub.
