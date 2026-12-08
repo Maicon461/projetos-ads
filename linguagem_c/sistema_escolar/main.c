@@ -33,4 +33,4 @@ int main(){
 
 
     return 0;   
-}
+}////////////////////Próxima etapa: ligar o sistema escolar com o banco de dados, para que os alunos cadastrados fiquem salvos mesmo após o programa ser fechado.

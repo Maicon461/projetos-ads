@@ -19,8 +19,13 @@ void cadastrar_aluno(aluno alunos[], int *quantidade) {
     
     printf("Digite as 3 notas do aluno:\n");
     for (int j = 0; j < 3; j++) {
-        printf("Nota %d: ", j + 1);
-        scanf("%f", &alunos[*quantidade].notas[j]);
+        do{
+            printf("Nota %d: ", j + 1);
+            scanf(" %f", &alunos[*quantidade].notas[j]);
+            if(alunos[*quantidade].notas[j] < 0 || alunos[*quantidade].notas[j] > 10){
+                printf("Nota inválida! Digite uma nota entre 0 e 10.\n");
+            }
+        }while(alunos[*quantidade].notas[j] < 0 || alunos[*quantidade].notas[j] > 10);
     }
 
     (*quantidade)++;
@@ -47,6 +52,11 @@ void pesquisar_aluno(aluno alunos[], int quantidade) {
             printf("Idade: %d\n", alunos[i].idade);
             printf("CPF: %s\n", alunos[i].cpf);
             printf("Média: %.2f\n", calcular_media(alunos[i]));
+            if (calcular_media(alunos[i]) >= 7.0) {
+                printf("Situação: Aprovado\n");
+            } else {
+                printf("Situação: Reprovado\n");    
+            }
             printf("------------------------\n");
             return; 
         }

@@ -13,5 +13,5 @@ typedef struct {
 void cadastrar_aluno(aluno alunos[], int *quantidade); // declaração de função(prototipo)
 void pesquisar_aluno(aluno alunos[], int quantidade); // declaração de função(prototipo)
 void listar_alunos(aluno alunos[], int quantidade); // declaração de função(prototipo) 
-float calcular_media(aluno a);
+float calcular_media(aluno a); // declaração de função(prototipo)
 #endif // serve para evitar que o arquivo seja incluído mais de uma vez
