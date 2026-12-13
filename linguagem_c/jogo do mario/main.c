@@ -1,60 +1,28 @@
-#include "raylib.h"
+#include "raylib.h" // incluir a biblioteca para jogos
+#include "jogador.h" // incluir arquivo de cabeçalho
 
-int main(void) {
-    // Configurações da janela
-    const int larguraTela = 800;
-    const int alturaTela = 450;
-    InitWindow(larguraTela, alturaTela, "Meu Jogo Estilo Mario");
+int main(void) { // função principal
+    const int larguraTela = 800; // tamanho da tela 800 pixels (largura) const (nunca mudam)
+    const int alturaTela = 450;  // tamanho da tela 450 pixels (altura) const (nunca mudam)
 
-    // Variáveis do jogador (nosso "Mario" provisório)
-    Rectangle jogador = { 100, 300, 40, 50 }; // x, y, largura, altura
-    float velocidadeY = 0;
-    bool noChao = false;
+    InitWindow(larguraTela, alturaTela, "Meu Jogo Estilo Mario"); // função para criar a tela (raylib)
+    
+    SetTargetFPS(60); // função de definir quadros por segundo / vai se redesenhar 60 vezes por segundo
+    
+    Jogador mario; // criamos a variável "mario". "Jogador" é a struct (aqui ele nasce vazio ou com lixo)
+    CriarJogador(&mario); // manda o mario com endereço '&' para a oficina .c que vai colocar os atributos do *jogador já criado lá
 
-    // Constantes de física
-    const float gravidade = 0.8f;
-    const float forcaPulo = -15.0f;
-    const float velocidadeAndar = 5.0f;
-    const int alturaChao = 380;
+    while (!WindowShouldClose()) { // loop principal com função (raylib). ! = não, WindowShouldClose = enquanto não apertar X ou ESC não fecha
 
-    SetTargetFPS(60); // Trava o jogo em 60 frames por segundo
+        AtualizarJogador(&mario); // vai para jogador.c e verifica o que tem que fazer na função atualizar jogador
 
-    // Game Loop principal
-    while (!WindowShouldClose()) {
-        // 1. CONTROLES (Entrada)
-        if (IsKeyDown(KEY_RIGHT) || IsKeyDown(KEY_D)) jogador.x += velocidadeAndar;
-        if (IsKeyDown(KEY_LEFT) || IsKeyDown(KEY_A)) jogador.x -= velocidadeAndar;
-
-        if ((IsKeyPressed(KEY_SPACE) || IsKeyPressed(KEY_W) || IsKeyPressed(KEY_UP)) && noChao) {
-            velocidadeY = forcaPulo;
-            noChao = false;
-        }
-
-        // 2. FÍSICA E COLISÃO (Atualização)
-        velocidadeY += gravidade;
-        jogador.y += velocidadeY;
-
-        // Colisão simples com o chão
-        if (jogador.y + jogador.height >= alturaChao) {
-            jogador.y = alturaChao - jogador.height;
-            velocidadeY = 0;
-            noChao = true;
-        }
-
-        // 3. DESENHO (Renderização)
-        BeginDrawing();
-            ClearBackground(SKYBLUE); // Céu azul
-
-            // Desenha o chão verde
-            DrawRectangle(0, alturaChao, larguraTela, alturaTela - alturaChao, GREEN);
-
-            // Desenha o jogador em vermelho
-            DrawRectangleRec(jogador, RED);
-
-            DrawText("Use A/D ou Setas para andar | Espaco ou W para pular", 10, 10, 20, DARKBLUE);
-        EndDrawing();
+        BeginDrawing(); // diz: vou começar a pintar a tela
+            ClearBackground(RAYWHITE); // pintar de branco a tela 
+            DesenharJogador(mario); // desenha o mario no exato lugar onde os cálculos da função dizem que ele está
+        EndDrawing(); // termina de pintar (agora dentro do while!)
     }
 
-    CloseWindow();
+    UnloadTexture(mario.textura); // libera a imagem da memória antes de fechar o jogo
+    CloseWindow(); // fechar no X
     return 0;
 }
